@@ -25,8 +25,8 @@ An elegant, high-performance, and **polyglot Neovim configuration** tailored for
 - **Neovim** `v0.11.0` or later
 - **Git** `2.19+`
 - **rg** ([ripgrep](https://github.com/BurntSushi/ripgrep))
-- **fd** ([fd-find](https://github.com/sharkdp/fd))
-- **Node.js** & **npm** (for LSPs like Pyright, TypeScript, Volar, etc.)
+- **fd** ([fd-find](https://github.com/sharkdp/fd)) – optional, not yet installed
+- **Node.js** & **npm** (for LSPs like Pyright, TypeScript, vue_ls, etc.)
 - A **Nerd Font** (e.g. `SauceCodePro Nerd Font` or `FiraCode Nerd Font`)
 
 ---
@@ -68,8 +68,7 @@ Inside Neovim, run:
 | `Ctrl + z` | Normal | `u` | Undo |
 | `Ctrl + y` | Normal | `Ctrl + r` | Redo |
 | `Ctrl + a` | Normal | `ggVG` | Select all text in buffer |
-| `Ctrl + f` | Normal | `/` | Search text in buffer |
-| `Ctrl + /` | Normal/Visual | `gcc` / `gc` | Toggle comment |
+| `Ctrl + _` | Normal/Visual | `gcc` / `gc` | Toggle comment |
 | `Alt + j` | Normal | `:m .+1<cr>==gi` | Move current line down |
 | `Alt + k` | Normal | `:m .-2<cr>==gi` | Move current line up |
 | `<leader>h` | Normal | `:nohlsearch` | Clear search highlighting |
@@ -86,7 +85,7 @@ Inside Neovim, run:
 | `Ctrl + l` | Normal | `<C-w>l` | Focus right window |
 | `<Tab>` | Normal | `:bnext` | Next buffer |
 | `Shift + <Tab>` | Normal | `:bprevious` | Previous buffer |
-| `<leader>c` | Normal | `:bd` | Close current buffer |
+| `<leader>c` | Normal | `:Bdelete` | Close current buffer |
 
 ### 🧠 LSP & Code Intelligence
 
@@ -108,16 +107,14 @@ Inside Neovim, run:
 
 ### 🔍 Search & File Navigation
 
-| Key | Plugin | Action | Description |
-| :--- | :--- | :--- | :--- |
-| `<leader>ff` | **Telescope** | Find Files | Search files by name |
-| `<leader>fg` | **Telescope** | Live Grep | Search text across whole project |
-| `<leader>fb` | **Telescope** | Buffers | Search active buffers |
-| `-` | **Oil.nvim** | Open Oil | Open file system buffer |
-| `\` | **Neo-tree** | Toggle Tree | Toggle sidebar file explorer |
-| `s` | **Flash.nvim** | Flash Jump | Fast 2-character jump anywhere |
-| `<leader>xx` | **Trouble** | Diagnostics | Open workspace diagnostics list |
-| `<leader>cs` | **Trouble** | Symbols | View document symbols outline |
+> ⚠️ **Note**: The following plugins are installed but keymaps are not yet configured in this setup:
+> - **Telescope** (`<leader>ff`, `<leader>fg`, `<leader>fb`)
+> - **Oil.nvim** (`-`)
+> - **Neo-tree** (`\`)
+> - **Flash.nvim** (`s`)
+> - **Trouble** (`<leader>xx`, `<leader>cs`)
+
+Add your own keymaps in `lua/plugins/` or `lua/core/keymaps.lua` as needed.
 
 ### 🧪 Testing (Neotest)
 
