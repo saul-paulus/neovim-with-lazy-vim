@@ -65,6 +65,66 @@ Sertakan setidaknya satu file `.txt` help (mis. `doc/package-info.txt`) di relea
 
 ---
 
+---
+
+## 3. nvim-treesitter — Invalid node type "except*" in Python highlights query
+
+**Repository:** https://github.com/nvim-treesitter/nvim-treesitter  
+**File terlibat:** `queries/python/highlights.scm` (baris 226)  
+**Versi Neovim:** v0.13.0
+
+### Deskripsi
+Query highlights untuk Python mengandung node type `"except*"` yang **tidak valid** dalam grammar tree-sitter Python. Ini menyebabkan error saat Neovim memuat query:
+
+```
+Query error at 226:4. Invalid node type "except*":
+    "except*"
+     ^
+```
+
+### Solusi Sementara (di konfigurasi ini)
+Hapus baris `"except*"` dari `queries/python/highlights.scm` di direktori lazy. Namun, perubahan akan hilang saat `:Lazy update` atau `:TSUpdate python`.
+
+### Solusi Direkomendasikan (Upstream)
+Hapus `"except*"` dari daftar keyword exception di `queries/python/highlights.scm`, atau ganti dengan node type yang valid untuk `except*` statement (ExceptionGroup di Python 3.11+).
+
+---
+
+## 4. toggleterm.nvim — Menggunakan `vim.F.if_nil` yang deprecated
+
+**Repository:** https://github.com/akinsho/toggleterm.nvim  
+**File terlibat:** `lua/toggleterm/config.lua` (baris 89)  
+**Versi Neovim:** v0.13.0
+
+### Deskripsi
+Plugin toggleterm.nvim menggunakan `vim.F.if_nil` yang telah deprecated dan akan dihapus di Neovim 0.15. Terlihat dalam `checkhealth vim.deprecated`:
+
+```
+WARNING vim.F.if_nil is deprecated. Feature will be removed in Nvim 0.15
+```
+
+### Solusi Sementara (di konfigurasi ini)
+Tidak ada — ini adalah masalah upstream plugin. Perubahan pada file di `.local/share/nvim/lazy/` akan hilang saat update.
+
+### Solusi Direkomendasikan (Upstream)
+Ganti `vim.F.if_nil` dengan `vim.nonnil` atau implementasi custom yang tidak menggunakan fungsi deprecated.
+
+---
+
+## 5. Provider Warnings (Tingkat Sistem)
+
+Berikut adalah peringatan dari `checkhealth provider` yang memerlukan instalasi di tingkat sistem, bukan konfigurasi Neovim:
+
+| Peringatan | Solusi |
+|------------|--------|
+| Missing "neovim" npm package | `npm install -g neovim` |
+| "Neovim::Ext" cpan module not installed | `cpan install Neovim::Ext` |
+| No Python executable that can `import neovim` | `pip install neovim` |
+| `ruby` and `gem` must be in $PATH | Instal Ruby dan pastikan ada di PATH |
+| julia: not available | Instal Julia (jika diperlukan) |
+
+---
+
 ## Catatan Pengembangan
 
 - Jangan mengedit file secara langsung di `.local/share/nvim/lazy/` — perubahan akan hilang saat `:Lazy update`.
