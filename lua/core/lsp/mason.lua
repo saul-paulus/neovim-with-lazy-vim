@@ -9,7 +9,7 @@ local servers = {
   'intelephense',
   'marksman',
   'eslint',
-  'volar',
+  'vue_ls',
   'tailwindcss',
   'prismals',
 }
