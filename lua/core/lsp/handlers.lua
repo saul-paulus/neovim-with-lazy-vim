@@ -43,6 +43,11 @@ M.setup = function()
     config = vim.tbl_deep_extend("force", { border = "rounded" }, config or {})
     return vim.lsp.handlers.signature_help(err, result, ctx, config)
   end
+
+  -- Handle typescript.tsserverRequest command silently to prevent typescript-tools error warnings
+  vim.lsp.commands["typescript.tsserverRequest"] = vim.lsp.commands["typescript.tsserverRequest"] or function(command, ctx)
+    return {}
+  end
 end
 
 local function attach_navic(client, bufnr)
@@ -87,8 +92,9 @@ local function lsp_keymaps(bufnr)
 end
 
 M.on_attach = function(client, bufnr)
-  if client and client.supports_method then
+  if client and client.supports_method and not rawget(client, "_supports_method_patched") then
     local orig_supports_method = client.supports_method
+    rawset(client, "_supports_method_patched", true)
     client.supports_method = function(self_or_method, ...)
       if type(self_or_method) == "string" then
         return orig_supports_method(client, self_or_method, ...)
@@ -100,7 +106,7 @@ M.on_attach = function(client, bufnr)
   attach_navic(client, bufnr)
 
   -- Disable LSP formatting for servers handled by external formatters (e.g. conform.nvim)
-  local disable_formatting = { "ts_ls", "tsserver", "volar", "intelephense", "phpactor", "tailwindcss" }
+  local disable_formatting = { "ts_ls", "tsserver", "volar", "vue_ls", "intelephense", "phpactor", "tailwindcss" }
   for _, name in pairs(disable_formatting) do
     if client.name == name then
       client.server_capabilities.documentFormattingProvider = false
